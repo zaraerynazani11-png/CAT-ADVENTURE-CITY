@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b70mvmadr31yu"]
+
+[ext_resource type="Script" uid="uid://hustjgyae6t4" path="res://SCRIPT/title_screen.gd" id="1_y1fqv"]
+[ext_resource type="Texture2D" uid="uid://c1vshweqh6606" path="res://ASSET/PIXEL CITY CAT.png" id="2_ypoiy"]
+
+[node name="TitleScreen" type="Control" unique_id=214156558]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 43.0
+offset_top = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y1fqv")
+
+[node name="PixelCityCat" type="Sprite2D" parent="." unique_id=1452591177]
+position = Vector2(518.25, 296.12503)
+scale = Vector2(0.7652512, 0.7505314)
+texture = ExtResource("2_ypoiy")
+
+[node name="StartButton" type="Button" parent="." unique_id=780216847]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 334.0
+offset_right = 1076.0
+offset_bottom = 421.0
+text = "START
+"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1104839218]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 451.0
+offset_right = 1071.0
+offset_bottom = 527.0
+text = "QUIT
+"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

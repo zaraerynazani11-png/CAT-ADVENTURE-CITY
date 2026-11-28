@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bvvsoobh56vhv"]
+
+[ext_resource type="Script" uid="uid://jfgur1arqy7p" path="res://SCRIPT/npc_2.gd" id="1_8j4e1"]
+[ext_resource type="Texture2D" uid="uid://bkkxhfchj510y" path="res://ASSET/Cats Download/dark_0.png" id="1_ftpv0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8j4e1"]
+atlas = ExtResource("1_ftpv0")
+region = Rect2(192, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5gj6"]
+atlas = ExtResource("1_ftpv0")
+region = Rect2(224, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luke1"]
+atlas = ExtResource("1_ftpv0")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8j4e1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5gj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luke1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v5gy4"]
+radius = 49.729267
+
+[node name="npc2" type="CharacterBody2D" unique_id=1396241308]
+z_index = 4
+scale = Vector2(4, 4)
+script = ExtResource("1_8j4e1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1022556776]
+position = Vector2(2.5, -26.25)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1327992222]
+position = Vector2(1.5, -25.75)
+shape = SubResource("CircleShape2D_8vrlf")
+
+[node name="chat_detection_area" type="Area2D" parent="." unique_id=377622993]
+position = Vector2(2.25, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection_area" unique_id=882426681]
+position = Vector2(-1.75, 1.75)
+shape = SubResource("CircleShape2D_v5gy4")
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=1268559]
+unique_name_in_owner = true
+z_index = 4
+texture_filter = 1
+offset_left = -8.5
+offset_top = -66.5
+offset_right = 91.5
+offset_bottom = -36.5
+offset_transform_scale = Vector2(0.6, 0.6)
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox" unique_id=2038673980]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=166012986]
+autostart = true

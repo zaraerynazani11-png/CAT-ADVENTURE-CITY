@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://uw4s2n3e87wf"]
+
+[ext_resource type="Texture2D" uid="uid://c3qm5odxauf1m" path="res://ASSET/city background/day/day sky.png" id="1_yoosl"]
+[ext_resource type="Texture2D" uid="uid://cjcpjuk627yla" path="res://ASSET/city background/day/day buildings back.png" id="2_la7ao"]
+[ext_resource type="Texture2D" uid="uid://cqbls2768sgi1" path="res://ASSET/city background/day/day buildings front.png" id="3_o32tn"]
+[ext_resource type="Texture2D" uid="uid://ccdlyiubtd4rm" path="res://ASSET/city background/day/day bush.png" id="4_bdhex"]
+[ext_resource type="Texture2D" uid="uid://dshbowbek35r3" path="res://ASSET/city background/day/day fence.png" id="5_4cac4"]
+
+[node name="background" type="Node" unique_id=384540541]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=244931993]
+repeat_size = Vector2(1368, 0)
+autoscroll = Vector2(-5, 0)
+repeat_times = 3
+
+[node name="DaySky" type="Sprite2D" parent="Parallax2D" unique_id=1799932571]
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("1_yoosl")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=594224370]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1368, 0)
+repeat_times = 3
+
+[node name="DayBuildingsBack" type="Sprite2D" parent="Parallax2D2" unique_id=917414246]
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("2_la7ao")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1915593467]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1368, 0)
+repeat_times = 3
+
+[node name="DayBuildingsFront" type="Sprite2D" parent="Parallax2D3" unique_id=1937584755]
+position = Vector2(10, 98)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("3_o32tn")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=1733902964]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(1368, 0)
+repeat_times = 3
+
+[node name="DayBush" type="Sprite2D" parent="Parallax2D4" unique_id=284203368]
+position = Vector2(-44.000004, 490)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("4_bdhex")
+centered = false
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=884702509]
+repeat_size = Vector2(1368, 0)
+repeat_times = 3
+
+[node name="DayFence" type="Sprite2D" parent="Parallax2D5" unique_id=1893155070]
+position = Vector2(-5, 519)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("5_4cac4")
+centered = false

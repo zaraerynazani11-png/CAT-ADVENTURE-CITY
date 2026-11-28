@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://upc31hydne15"]
+
+[ext_resource type="Texture2D" uid="uid://cpegtnyudyq3g" path="res://ASSET/Cats Download/game_boy_1.png" id="1_4v80s"]
+[ext_resource type="Script" uid="uid://dje3qdkqnvwuo" path="res://SCRIPT/big_cat_enemy.gd" id="1_i5p5r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7w1o"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(256, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rop6"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20g8a"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(192, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx2bl"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5p5r"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(544, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hibu"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(576, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xam8"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(608, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa34c"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(640, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m24ck"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(192, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apv4j"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05p74"]
+atlas = ExtResource("1_4v80s")
+region = Rect2(224, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7w1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rop6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20g8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx2bl")
+}],
+"loop": 1,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5p5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hibu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xam8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa34c")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m24ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apv4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05p74")
+}],
+"loop": 1,
+"name": &"sit",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5p5r"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xam8"]
+radius = 34.0147
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pa34c"]
+radius = 18.675686
+
+[node name="BIG CAT ENEMY" type="CharacterBody2D" unique_id=2098889047]
+z_index = 4
+scale = Vector2(8, 8)
+script = ExtResource("1_i5p5r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1040662238]
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"attack"
+autoplay = "IDLE"
+frame_progress = 0.90456015
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=218779244]
+shape = SubResource("CircleShape2D_i5p5r")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=717664354]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=83657307]
+position = Vector2(-0.625, 1.375)
+shape = SubResource("CircleShape2D_6xam8")
+
+[node name="Chat_detection_area" type="Area2D" parent="." unique_id=850466917]
+position = Vector2(-2.125, -29.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chat_detection_area" unique_id=370326077]
+position = Vector2(0, 31.125)
+shape = SubResource("CircleShape2D_pa34c")
+
+[node name="Dialoguebox" type="PanelContainer" parent="." unique_id=2003383343]
+offset_left = -2.125
+offset_top = -29.75
+offset_right = 85.125
+offset_bottom = -6.75
+
+[node name="DialogueLabel" type="Label" parent="Dialoguebox" unique_id=1452295559]
+layout_mode = 2

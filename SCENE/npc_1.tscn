@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bhs5dmbynsevj"]
+
+[ext_resource type="Texture2D" uid="uid://ci3y80krvsqpn" path="res://ASSET/Cats Download/black_1.png" id="1_irx5o"]
+[ext_resource type="Script" uid="uid://biawkvbpqi312" path="res://SCRIPT/npc_1.gd" id="1_kijw5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw7q4"]
+atlas = ExtResource("1_irx5o")
+region = Rect2(608, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7afwl"]
+atlas = ExtResource("1_irx5o")
+region = Rect2(512, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v5gy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw7q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7afwl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 37.215588
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
+radius = 252.23996
+
+[node name="npc 1" type="CharacterBody2D" unique_id=1830220685]
+collision_layer = 0
+script = ExtResource("1_kijw5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1864874860]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_v5gy4")
+animation = &"idle"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.31501818
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=282334522]
+position = Vector2(-1, -1)
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="chat_detection_area" type="Area2D" parent="." unique_id=1254303342]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection_area" unique_id=841424191]
+position = Vector2(-4, 4)
+shape = SubResource("CircleShape2D_8vrlf")
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=654174013]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = -100.0
+offset_right = 430.0
+offset_bottom = -70.0
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox" unique_id=734208204]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1532798625]
+autostart = true

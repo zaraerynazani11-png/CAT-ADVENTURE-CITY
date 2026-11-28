@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://u16g2exum8b5"]
+
+[ext_resource type="Script" uid="uid://bi0dlkhkxlscy" path="res://SCRIPT/fish.gd" id="1_csxmw"]
+[ext_resource type="Texture2D" uid="uid://dnblinjuvmpw4" path="res://ASSET/Simple Fish Icon Pack v1.0 [1]/SimpleFish_SPRITESHEET.png" id="1_vltcy"]
+[ext_resource type="AudioStream" uid="uid://rx5mkvcon27h" path="res://ASSET/brackeys_platformer_assets/sounds/coin.wav" id="3_nhwxk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csxmw"]
+atlas = ExtResource("1_vltcy")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhwxk"]
+atlas = ExtResource("1_vltcy")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csxmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhwxk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qbdty"]
+radius = 7.071068
+
+[sub_resource type="Animation" id="Animation_nhwxk"]
+resource_name = "Pickup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PICKUP:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.23333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_dlo6k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PICKUP:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2vwtx"]
+_data = {
+&"Pickup": SubResource("Animation_nhwxk"),
+&"RESET": SubResource("Animation_dlo6k")
+}
+
+[node name="fish" type="Area2D" unique_id=500085228 groups=["fish"]]
+z_index = 4
+script = ExtResource("1_csxmw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1564128258]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.08126399
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1569333743]
+position = Vector2(-1, 4)
+shape = SubResource("CircleShape2D_qbdty")
+
+[node name="PICKUP" type="AudioStreamPlayer2D" parent="." unique_id=1120285773]
+stream = ExtResource("3_nhwxk")
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1170878848]
+libraries/ = SubResource("AnimationLibrary_2vwtx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

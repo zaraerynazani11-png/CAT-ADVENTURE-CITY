@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bdlg8ncgyof1a"]
+
+[ext_resource type="Script" uid="uid://bjwe3rdx5dvlj" path="res://SCRIPT/fish_red.gd" id="1_hnreb"]
+[ext_resource type="Texture2D" uid="uid://dnblinjuvmpw4" path="res://ASSET/Simple Fish Icon Pack v1.0 [1]/SimpleFish_SPRITESHEET.png" id="1_uyt5h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnreb"]
+atlas = ExtResource("1_uyt5h")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnreb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_em7vw"]
+radius = 10.198039
+
+[node name="FISH RED" type="Area2D" unique_id=1154889687]
+z_index = 4
+script = ExtResource("1_hnreb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1100617144]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1154172141 groups=["fish"]]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_em7vw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
